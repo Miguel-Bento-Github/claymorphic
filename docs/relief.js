@@ -209,7 +209,7 @@ precision highp float; in vec2 uv; uniform sampler2D t; uniform vec2 shift; out 
     if (far || this.dirty || this.follow) {
       this.render(want, now);
       this.dirty = false;
-      if (gap > 30 && gap < 200 && now > 4000) this.slow++; else this.slow = Math.max(0, this.slow - 0.5);
+      if (gap > 40 && gap < 200 && now > 4000) this.slow++; else this.slow = Math.max(0, this.slow - 0.5);
       if (this.slow > 24 && this.quality > 0.5) { this.slow = 0; this.quality *= 0.8; this.requality = true; this.resize(); }
     }
     if (this.jobs.size) this.wake(); else this.last = 0;
