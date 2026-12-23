@@ -1,1 +1,152 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./index.f74a8ecf.css"><script type="module" src="./index.43698b11.js"></script><title>Claymorphism</title></head><body> <div class="view"> <div class="container light"> <div class="clay"></div> <div class="clay"></div> </div> <div class="container dark"> <div class="clay"></div> <div class="clay"></div> </div> </div> <div class="controller"> <button type="button" class="button">Previous</button> <button type="button" class="button">Next</button> </div> </body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claymorphic, from three CSS shadows to real clay | Dev24</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Claymorphism in two timelines: our original page from January 2022, kept as it was, and the 2026 one where every shape is clay you can press.">
+<meta name="theme-color" content="#81baf4">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://miguel-bento-github.github.io/claymorphic/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.era = location.hash === '#2022' ? '2022' : '2026';</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Timelines"><a href="#2022">2022</a><a href="#2026">2026</a><i aria-hidden="true"></i></nav>
+</header>
+
+<main id="now">
+  <div id="sheet" aria-hidden="true"><canvas></canvas></div>
+
+  <section id="hero" data-ground="sky" data-seed="1">
+    <h1><span class="sr">Claymorphic</span><span data-stage="title" aria-hidden="true"></span></h1>
+    <p>Every shape on this page takes a thumbprint, so go ahead and leave yours.</p>
+    <button type="button" id="smooth" data-c="flour" data-press>Smooth it out</button>
+  </section>
+
+  <section id="recipe" data-ground="custard" data-seed="2">
+    <div class="say"><h2>The lump from 2022, made again</h2>
+    <p>In 2022 a lump was a square with round corners and three shadows. It looked soft from one side only, because nothing about it was actually round.</p>
+    <p>So this time we started with the roundness and let a lamp work out the shadows.</p></div>
+    <ol class="row five">
+      <li><div class="old" aria-hidden="true"></div><h3>Three shadows</h3><p>The original CSS, copied from our first commit.</p></li>
+      <li><div data-c="flour" data-finish="flat" data-z="1"></div><h3>An outline</h3><p>Cut by hand, so it comes out a little crooked.</p></li>
+      <li><div data-c="flour" data-finish="map" data-z="52"></div><h3>Air underneath</h3><p>We hold the outline down and blow. This is the height, drawn like a hiking map.</p></li>
+      <li><div data-c="flour" data-finish="smooth" data-z="52"></div><h3>One lamp</h3><p>It hangs at the top left for the whole page, and each shadow is measured from the height.</p></li>
+      <li><div data-c="flour" data-z="52"></div><h3>Some handling</h3><p>Dips, grit and old fingerprints are part of the height too, so the lamp finds them by itself.</p></li>
+    </ol>
+  </section>
+
+  <section id="finishes" data-ground="mint" data-seed="3">
+    <div class="say"><h2>Clay is a whole shelf of things</h2>
+    <p>Most claymorphism is one pastel plastic. A pottery shelf has far more on it, and all of it can be described with height, colour and shine.</p></div>
+    <ul class="row five shelf">
+      <li><div data-c="bubblegum" data-draw="heart" data-z="62"></div><h3>Plasticine</h3><p>Dull, a bit greasy and full of old fingerprints.</p></li>
+      <li><div data-c="grape" data-draw="cloud" data-z="60" data-finish="glazed"></div><h3>Glazed</h3><p>Smooth enough to show a window that isn't there.</p></li>
+      <li><div data-c="terracotta" data-draw="flower" data-z="56" data-finish="terracotta"></div><h3>Terracotta</h3><p>Rough and thirsty, like a flowerpot that has been outside for years.</p></li>
+      <li><div data-c="flour" data-c2="coral" data-draw="moon" data-z="56" data-finish="marbled"></div><h3>Marbled</h3><p>Two colours folded together and stopped before they turn brown.</p></li>
+      <li><div data-c="lilac" data-draw="star" data-z="56" data-finish="sprinkled"></div><h3>Sprinkled</h3><p>Rolled over a table that wasn't clean.</p></li>
+    </ul>
+  </section>
+
+  <section id="type" data-ground="coral" data-seed="4">
+    <h2><label for="words">Write something in clay</label></h2>
+    <div class="field"><i data-c="grape" data-z="-9" data-r="26"></i><input id="words" value="squish" maxlength="11" autocomplete="off" spellcheck="false" enterkeyhint="done"></div>
+    <div data-stage="words" aria-hidden="true"></div>
+    <p>Each letter you type is cut out of Baloo and inflated on the spot. Wide strokes rise higher than thin ones, as they would if you rolled them yourself.</p>
+  </section>
+
+  <section id="kit" data-ground="lilac" data-seed="5">
+    <div class="say"><h2>A set of controls, and somebody to try them on</h2>
+    <p>Clay suits anything you press, turn or push along. These are normal form controls underneath, so they work with a keyboard and a screen reader as well.</p></div>
+    <div id="bench">
+      <div data-stage="creature" role="img" aria-label="A small clay creature that changes with the controls"></div>
+      <form id="board" onsubmit="return false">
+        <i class="slab" data-c="flour" data-z="13" data-r="44"></i>
+        <fieldset class="pegs"><legend>Colour</legend>
+          <label><input type="radio" name="colour" value="coral" checked><i data-c="coral" data-base="11" data-z="13" data-round></i><span class="sr">Coral</span></label>
+          <label><input type="radio" name="colour" value="mint"><i data-c="mint" data-base="11" data-z="13" data-round></i><span class="sr">Mint</span></label>
+          <label><input type="radio" name="colour" value="custard"><i data-c="custard" data-base="11" data-z="13" data-round></i><span class="sr">Custard</span></label>
+          <label><input type="radio" name="colour" value="bubblegum"><i data-c="bubblegum" data-base="11" data-z="13" data-round></i><span class="sr">Bubblegum</span></label>
+          <label><input type="radio" name="colour" value="sky"><i data-c="sky" data-base="11" data-z="13" data-round></i><span class="sr">Sky</span></label>
+        </fieldset>
+        <div class="line"><span id="l-eyes">Eyes</span><div class="stepper" role="group" aria-labelledby="l-eyes">
+          <button type="button" data-step="-1" data-press data-c="custard" data-base="11" data-z="14" aria-label="One eye less">−</button><output id="eyes">2</output><button type="button" data-step="1" data-press data-c="custard" data-base="11" data-z="14" aria-label="One more eye">+</button></div></div>
+        <label class="line"><span>Mood</span><span class="slide"><i data-c="grape" data-base="12" data-z="-8"></i><b data-round data-c="coral" data-base="9" data-z="18"></b><input type="range" id="mood" min="-100" max="100" value="70"></span></label>
+        <label class="line"><span>Sprinkles</span><span class="switch"><i data-c="grape" data-base="12" data-z="-8"></i><b data-round data-c="mint" data-base="9" data-z="17"></b><input type="checkbox" role="switch" id="sprinkles"></span></label>
+        <fieldset class="tabs"><legend>On its head</legend>
+          <i class="tray" data-c="grape" data-base="12" data-z="-7" data-r="26"></i><i class="chosen" data-c="bubblegum" data-base="8" data-z="14" data-r="21"></i>
+          <label><input type="radio" name="hat" value="horns" checked>Horns</label><label><input type="radio" name="hat" value="flower">Flower</label><label><input type="radio" name="hat" value="star">Star</label><label><input type="radio" name="hat" value="none">Nothing</label>
+        </fieldset>
+        <div class="last"><label class="dial"><span>Lean</span><i data-c="liquorice" data-base="9" data-z="22" data-round></i><b data-round data-c="custard" data-base="27" data-z="6"></b><input type="range" id="lean" min="-30" max="30" value="-6"></label>
+        <button type="button" id="squash" data-press data-c="coral" data-base="11" data-z="22">Squash it</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="motion" data-ground="custard" data-seed="6">
+    <div class="say"><h2>Twelve pictures a second</h2>
+    <p>Clay on film is photographed, nudged and photographed again. We draw a new picture only twelve times a second and disturb the surface each time, which is why it seems to shiver.</p></div>
+    <div data-stage="film" role="img" aria-label="A clay ball hops and becomes a star, a heart and a flower"></div>
+    <div class="controls"><button type="button" id="play" data-press data-c="flour" aria-pressed="true">Hold still</button><button type="button" id="rate" data-press data-c="flour" aria-pressed="false">Try it at sixty</button></div>
+  </section>
+
+  <section id="merge" data-ground="mint" data-seed="7">
+    <div class="say"><h2>Things a shadow can't do</h2>
+    <p>Clay sticks to other clay, and where two lumps meet their colours start to mix. Boxes with shadows just slide over each other.</p>
+    <p>Push one of these into the others to try it.</p></div>
+    <div id="lumps"><div data-stage="merge" aria-hidden="true"></div><button type="button" aria-label="Pink lump, move it with the arrow keys"></button><button type="button" aria-label="Yellow lump, move it with the arrow keys"></button><button type="button" aria-label="Purple lump, move it with the arrow keys"></button></div>
+  </section>
+
+  <section id="care" data-ground="sky" data-seed="8">
+    <h2>If you want to use it for real</h2>
+    <ul>
+      <li><h3>Keep it for the parts people touch</h3><p>When every card is a pillow, nobody can tell which one is a button. A flat page with three clay controls is easier to use and looks better too.</p></li>
+      <li><h3>Leave the words printed</h3><p>Anything longer than a name stays flat, dark and big enough to read.</p></li>
+      <li><h3>Let the colour do the work</h3><p>Clay can be any colour on any background. That is its big advantage over neumorphism, where a button has to be the colour of the page and disappears for people with low vision.</p></li>
+      <li><h3>Have something simple ready</h3><p>This page needs WebGL. In a browser without it you still get every text, and the shapes fall back to the three shadows from 2022.</p></li>
+    </ul>
+  </section>
+  <footer><span>© 2026 dev24</span><a href="https://www.dev24.net/brands/claymorphic/">The brand</a><a href="../neumorphism/">The same thing for neumorphism</a><a href="license.txt">License</a><a href="third-party.txt">Fonts</a><a href="https://www.dev24.net/">dev24.net</a></footer>
+</main>
+
+<main id="then">
+  <div id="original"><iframe title="The Claymorphism page from January 2022" data-src="2022/index.html"></iframe><p>This is the page as it was on 25 January 2022, with nothing changed. <a href="#story">See how it was made</a></p></div>
+
+  <section id="story"><h2>How clay got its name</h2>
+    <ol>
+      <li><time datetime="2019-11-05">November 2019</time><p>Oleksandr Plyuto draws a banking app for a world where realistic interfaces never went away. The soft shadows in it start a fashion that is soon called neumorphism.</p><a href="https://dribbble.com/shots/7994421-Skeuomorph-Mobile-Banking">The drawing on Dribbble</a></li>
+      <li><time datetime="2021-12-20">20 December 2021</time><p>Michał Malewicz sees interfaces puffing up to match the inflated 3D figures around them and names it claymorphism. He asks for two shadows inside the shape and a bigger one behind it, and says the round shape itself isn't really possible in CSS yet.</p><a href="https://uxdesign.cc/claymorphism-in-user-interfaces-1757fabaa377">The article</a></li>
+      <li><time datetime="2022-01-10">10 January 2022</time><p>Adrian Bece publishes clay.css, a single class that holds the whole effect.</p><a href="https://dev.to/adrianbdesigns/claycss-micro-css-util-for-creating-claymorphic-ui-cmc">clay.css</a></li>
+      <li class="ours"><time datetime="2022-01-19">19 January 2022</time><p>We put up our first version, thirty days after the article. It has a white and a black lump, shown once on a light and once on a dark background.</p><a href="https://github.com/Miguel-Bento-Github/claymorphic/commit/9da259d">The commit</a></li>
+      <li class="ours"><time datetime="2022-01-25">25 January 2022</time><p>The lumps begin to change shape and the two buttons swap them for a set of tumbling boxes.</p><a href="https://github.com/Miguel-Bento-Github/claymorphic/commit/a42db9c">The commit</a></li>
+      <li><time datetime="2022-03-16">16 March 2022</time><p>Smashing Magazine wonders whether claymorphism will stick around.</p><a href="https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/">The article</a></li>
+    </ol>
+  </section>
+
+  <section id="build"><div><h2>One lump in five lines</h2>
+    <p>This is the CSS from the first commit, added one line at a time. The black lump gets the same lines with black in them.</p>
+    <ol id="steps"></ol></div>
+    <div class="table"><div class="half light"><i></i><i></i></div><div class="half dark"><i></i><i></i></div></div>
+  </section>
+
+  <section id="morph"><h2>Then it started to move</h2>
+    <p>The lumps keep the shadows they had. Only their corners bend, through three uneven outlines and back, twelve seconds each way. Drag through it to see where it goes.</p>
+    <div class="reel"><i></i></div>
+    <input type="range" min="0" max="1000" value="430" aria-label="Place in the animation">
+    <output></output>
+  </section>
+
+  <section id="limit"><h2>What it couldn't do</h2>
+    <p>The lump is shaded at the bottom and has no light at the top, so it reads as a thick tile more than a ball. Its shadow is a grey copy of the outline that stays the same whatever is behind it. And when you press it, the lump moves down by one pixel and keeps its shape.</p>
+    <p>Nearly five years later we made it again, with those three things as the list to fix.</p>
+    <a class="on" href="#2026">Go to 2026</a>
+  </section>
+  <footer><span>© 2026 dev24</span><a href="https://github.com/Miguel-Bento-Github/claymorphic">The code</a><a href="https://www.dev24.net/">dev24.net</a></footer>
+</main>
+</body>
+</html>
