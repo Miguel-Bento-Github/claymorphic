@@ -1,0 +1,18 @@
+Copyright © 2026 Dev24, Utrecht, the Netherlands. All rights reserved.
+
+This website and everything made for it belong to Dev24: the code, design, drawings, animation, texts, name, logo and
+the brands of our own projects.
+
+You may visit the website, link to it, and quote or show a small part of it with credit to Dev24 and a link.
+
+Without written permission from Dev24 you may not:
+- copy, republish or host this work or a part of it
+- change it, or make something new from it
+- sell it or use it in your own or a client's work
+- use it to train or test AI models. Dev24 reserves its rights under Article 4(3) of Directive (EU) 2019/790.
+
+No permission follows from being able to read the source, here or on GitHub, beyond what GitHub's own terms give its
+users.
+
+
+Permission or questions: hello@dev24.net
