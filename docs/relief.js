@@ -33,10 +33,10 @@ const ATLAS = 256;
 const LAYERS = 72;
 
 export class Relief {
-  constructor({ canvas, shape, compose, shade, stamp, additive = false, margin = 0.22, uniforms, spread = 1 }) {
+  constructor({ canvas, shape, compose, shade, stamp, additive = false, margin = 0.15, uniforms, most = 5e6 }) {
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
     if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) throw new Error('no webgl2');
-    Object.assign(this, { gl, canvas, additive, margin, uniforms, spread, layers: new Map(), stages: new Map(), jobs: new Set(), top: 0, dirty: true, slow: 0, quality: 1 });
+    Object.assign(this, { gl, canvas, additive, margin, uniforms, most, layers: new Map(), stages: new Map(), jobs: new Set(), top: 0, dirty: true, slow: 0, quality: 1 });
     this.programs = { shape: this.program(QUAD, shape), compose: this.program(FULL, compose), shade: this.program(FULL, shade), stamp: this.program(QUAD, stamp), copy: this.program(FULL, `#version 300 es
 precision highp float; in vec2 uv; uniform sampler2D t; uniform vec2 shift; out vec4 o; void main() { vec2 p = uv + shift; o = (p.y < 0. || p.y > 1.) ? vec4(0) : texture(t, p); }`) };
     this.data = new Float32Array(MAX * FLOATS);
@@ -134,7 +134,7 @@ precision highp float; in vec2 uv; uniform sampler2D t; uniform vec2 shift; out 
     this.view = innerHeight;
     this.w = w;
     this.h = Math.round(innerHeight * (1 + this.margin * 2));
-    const most = innerWidth < 800 ? 2.6e6 : 5.2e6;
+    const most = innerWidth < 800 ? 2.6e6 : this.most;
     this.dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(most / (this.w * this.h))) * this.quality;
     canvas.width = Math.round(this.w * this.dpr);
     canvas.height = Math.round(this.h * this.dpr);
@@ -209,7 +209,7 @@ precision highp float; in vec2 uv; uniform sampler2D t; uniform vec2 shift; out 
     if (far || this.dirty || this.follow) {
       this.render(want, now);
       this.dirty = false;
-      if (gap > 30 && gap < 200) this.slow++; else this.slow = Math.max(0, this.slow - 0.5);
+      if (gap > 30 && gap < 200 && now > 4000) this.slow++; else this.slow = Math.max(0, this.slow - 0.5);
       if (this.slow > 24 && this.quality > 0.5) { this.slow = 0; this.quality *= 0.8; this.requality = true; this.resize(); }
     }
     if (this.jobs.size) this.wake(); else this.last = 0;
