@@ -173,3 +173,4 @@ time { font: 700 23px/1.2 "Baloo 2", sans-serif; }
   footer span { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
+@media (min-width: 861px) and (max-width: 1320px) { #bench { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr); gap: 3vw; } #board { padding-inline: 28px; font-size: 19px; } .last, .dial { grid-template-columns: 70px 96px 1fr; } .dial { grid-template-columns: 70px 96px; } #squash { font-size: 21px; } .tabs label { font-size: 17px; } }
