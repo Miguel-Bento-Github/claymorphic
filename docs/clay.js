@@ -284,7 +284,7 @@ export const drawing = (relief, name) => relief.layer(name, DRAWINGS[name]);
 
 export class Clay extends Relief {
   constructor(canvas) {
-    super({ canvas, shape, compose, shade, stamp, uniforms: () => ({ boil: this.boil || 0, blobs: this.blobs || new Float32Array(24), paints: this.paints || new Float32Array(24) }) });
+    super({ canvas, shape, compose, shade, stamp, most: 3.8e6, uniforms: () => ({ boil: this.boil || 0, blobs: this.blobs || new Float32Array(24), paints: this.paints || new Float32Array(24) }) });
   }
 
   piece(el, { x, y, w, h }) {
